@@ -20,6 +20,8 @@ http://127.0.0.1:8100/poll?cname=$channel_name&seq=$last_seq&cb=$jsonp_callback&
 http://127.0.0.1:8100/stream?cname=$channel_name&seq=$last_seq&token=$token
 ```
 
+The $token is returned by ```/sign```.
+
 ***
 
 ## Create channel
