@@ -18,6 +18,14 @@ http://127.0.0.1:8100/poll?cname=$channel_name&seq=$last_seq&cb=$jsonp_callback&
 http://127.0.0.1:8100/stream?cname=$channel_name&seq=$last_seq&token=$token
 ```
 
+## Create channel
+
+```
+http://127.0.0.1:8000/sign?cname=$channel_name[&expires=60]
+```
+
+The created channel will be waiting for 60 seconds to expire before any subscriber arrives.
+
 ## Publish/Push message
 
 ```
