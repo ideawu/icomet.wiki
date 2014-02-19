@@ -4,7 +4,7 @@ Welcome to the icomet wiki!
 
 # APIs
 
-## Subscribe to a channel
+## ```/sub, /poll``` Subscribe to a channel
 
 ### With long-polling
 
@@ -24,7 +24,7 @@ The $token is returned by ```/sign```.
 
 ***
 
-## Create channel
+## ```/sign``` Create channel
 
 __Request:__
 
