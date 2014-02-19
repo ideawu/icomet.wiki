@@ -20,11 +20,19 @@ http://127.0.0.1:8100/stream?cname=$channel_name&seq=$last_seq&token=$token
 
 ## Create channel
 
+__Request:__
+
 ```
 http://127.0.0.1:8000/sign?cname=$channel_name[&expires=60]
 ```
 
 The created channel will be waiting for 60 seconds to expire before any subscriber arrives.
+
+__Response:__
+
+```
+{type: "sign", cname: "a", seq: 0, token: "36289dcb55bc35aa6893f7557b7fc28c", expires: 30, sub_timeout: 10}
+```
 
 ## Publish/Push message
 
