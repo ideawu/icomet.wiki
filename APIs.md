@@ -1,10 +1,15 @@
 ## Subscribe to a channel
 
 ### With long-polling
-/sub?cname=channel_name&seq=last_seq&cb=jsonp
+
+```
+http://127.0.0.1:8100/sub?cname=channel_name&seq=last_seq&cb=jsonp
 or
-/poll?cname=channel_name&seq=last_seq&cb=jsonp
+http://127.0.0.1:8100/poll?cname=channel_name&seq=last_seq&cb=jsonp
+```
 
 ### With streaming(endless HTTP chunk)
 
-/stream?cname=channel_name&seq=last_seq
+```
+http://127.0.0.1:8100/stream?cname=channel_name&seq=last_seq
+```
