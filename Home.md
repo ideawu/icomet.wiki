@@ -1,6 +1,8 @@
 Welcome to the icomet wiki!
 
-## APIs
+***
+
+# APIs
 
 ## Subscribe to a channel
 
@@ -17,6 +19,8 @@ http://127.0.0.1:8100/poll?cname=$channel_name&seq=$last_seq&cb=$jsonp_callback&
 ```
 http://127.0.0.1:8100/stream?cname=$channel_name&seq=$last_seq&token=$token
 ```
+
+***
 
 ## Create channel
 
