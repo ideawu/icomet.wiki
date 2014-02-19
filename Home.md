@@ -40,7 +40,7 @@ __Response:__
 {type: "sign", cname: "a", seq: 0, token: "36289dcb55bc35aa6893f7557b7fc28c", expires: 30, sub_timeout: 10}
 ```
 
-## Publish/Push message
+## ```/pub``` Publish/Push message
 
 ```
 http://127.0.0.1:8000/pub?cname=$channel_name&content=$content
