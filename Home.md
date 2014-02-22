@@ -14,7 +14,7 @@ or
 http://127.0.0.1:8100/poll?cname=$channel_name&seq=$last_seq&cb=$jsonp_callback&token=$token
 ```
 
-### With streaming(endless HTTP chunk)
+### With streaming(HTTP endless chunk)
 
 ```
 http://127.0.0.1:8100/stream?cname=$channel_name&seq=$last_seq&token=$token
