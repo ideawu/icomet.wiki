@@ -18,13 +18,13 @@ __Forever iframe__
 
 __Streaming(HTTP endless chunk)__
 
-	http://127.0.0.1:8100/stream?cname=$channel&seq=$last_seq&token=$token
+	http://127.0.0.1:8100/stream?cname=$channel&seq=$next_seq&token=$token
 
 __Parameters:__
 
 * cname: The name of the channel this client will subscribe to.
 * token: Token is returned by ```/sign```.
-* seq: The sequence number of the next data message that will sent by iComet server. iComet client must remember every message's sequence number, plus it with 1, and used for next polling or reconnect streaming.
+* seq: The sequence number of the next data message that will be sent by iComet server. iComet client must remember every message's sequence number, plus it with 1, and used for next polling or reconnect streaming.
 
 __Response:__
 
