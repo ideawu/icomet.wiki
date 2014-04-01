@@ -39,7 +39,7 @@ When there are buffered messages attached with the channel, the response is as t
 
 When a new message arrives, the response is as the second one, the parameter of the function call is the message object.
 
-Since the response if received, the request if finished, client must send another request.
+Since the response is received, the request is finished, so the client must send another request.
 
 __Forever iframe__
 
