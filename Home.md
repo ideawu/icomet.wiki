@@ -81,10 +81,10 @@ __Response:__
 
 __Request:__
 
-	http://127.0.0.1:8000/pub?cname=$channel&content=$content&encoded=1
+	http://127.0.0.1:8000/pub?cname=$channel&content=$content&encoded=0
 
 __Response:__
 
 	{type: "ok"}
 
-$content will be JSON-encoded to ensure the JSON string push to subscribers is valid JSON text.
+By default, $content will be JSON-encoded to ensure the JSON string push to subscribers is valid JSON text. If $content is already JSON-encoded, set ```encodes=1```.
