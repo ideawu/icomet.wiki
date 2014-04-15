@@ -81,10 +81,10 @@ __Response:__
 
 __Request:__
 
-	http://127.0.0.1:8000/pub?cname=$channel&content=$content
+	http://127.0.0.1:8000/pub?cname=$channel&content=$content&encoded=1
 
 __Response:__
 
 	{type: "ok"}
 
-$content must be json encoded string, without the leading and trailing quote pair.
+$content must be JSON encoded string, without the leading and trailing quote pair, if ```encoded=1```, otherwise, the icomet server will encode that string to ensure the JSON string push to subscribers is valid.
