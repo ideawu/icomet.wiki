@@ -87,4 +87,4 @@ __Response:__
 
 	{type: "ok"}
 
-$content must be JSON encoded string, without the leading and trailing quote pair, if ```encoded=1```, otherwise, the icomet server will encode that string to ensure the JSON string push to subscribers is valid.
+$content will be JSON-encoded to ensure the JSON string push to subscribers is valid JSON text.
