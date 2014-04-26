@@ -65,7 +65,7 @@ __Parameters:__
 
 The administration(or admin) port is the port that internal services will connect to, to create a channel, publish a message, close a channel, etc. Clients are forbidden to connect to this port. The default port number is ```8000```.
 
-### ```/sign``` Create channel
+### `/sign` Create channel
 
 __Request:__
 
@@ -77,7 +77,7 @@ __Response:__
 
 	{type: "sign", cname: "a", seq: 0, token: "36289dcb55bc35aa6893f7557b7fc28c", expires: 30, sub_timeout: 10}
 
-### ```/push``` Push message
+### `/push` Push message
 
 __Request:__
 
@@ -89,7 +89,7 @@ __Response:__
 
 _```/push``` is an replacement of ```/pub```, by using ```/push```, the icomet server will escape any special char._ Just pass any string to the server by ```/push```, icomet server will do the rest.
 
-### (Deprecated)```/pub``` Publish/Push message
+### (Deprecated)`/pub` Publish/Push message
 
 __Request:__
 
@@ -101,7 +101,7 @@ __Response:__
 
 ```content``` must be json encoded string without leading quote and trailing quote.
 
-### /close
+### `/close`
 
 __Request:__
 
@@ -110,21 +110,19 @@ __Request:__
 __Response:__
 
 
-### /info
+### `/info`
 
-Get information about the comet-server, or about a specified channel.
+Get information about the comet-server.
 
 __Request:__
 
-	http://127.0.0.1:8000/info?cname=$channel
 	http://127.0.0.1:8000/info
 
 __Response:__
 
-	{"cname": "$channel", "subscribers": 0}
 	{"version": "0.2.2.1", "channels": 0, "subscribers": 0}
 
-### /check
+### `/check`
 
 Check if a channel is available(created and/or subscriber connected).
 
@@ -137,7 +135,7 @@ __Response:__
 	{"a": 1}
 	{}
 
-### /psub
+### `/psub`
 
 Subscriber to comet-server's channel creation and deletion events, events are received as HTTP chunks.
 
