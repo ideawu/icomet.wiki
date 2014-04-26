@@ -100,3 +100,53 @@ __Response:__
 	{type: "ok"}
 
 ```content``` must be json encoded string without leading quote and trailing quote.
+
+### /close
+
+__Request:__
+
+	http://127.0.0.1:8000/close?cname=$channel
+
+__Response:__
+
+
+### /info
+
+Get information about the comet-server, or about a specified channel.
+
+__Request:__
+
+	http://127.0.0.1:8000/info?cname=$channel
+	http://127.0.0.1:8000/info
+
+__Response:__
+
+	{"cname": "$channel", "subscribers": 0}
+	{"version": "0.2.2.1", "channels": 0, "subscribers": 0}
+
+### /check
+
+Check if a channel is available(created and/or subscriber connected).
+
+__Request:__
+
+	http://127.0.0.1:8000/check?cname=$channel
+
+__Response:__
+
+	{"a": 1}
+	{}
+
+### /psub
+
+Subscriber to comet-server's channel creation and deletion events, events are received as HTTP chunks.
+
+__Request:__
+
+	http://127.0.0.1:8000/psub
+
+__Response:__
+
+	1 channel
+	0 channel
+
