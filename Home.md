@@ -89,7 +89,7 @@ __Response:__
 
 ```/push``` is an replacement of ```/pub```, by using ```/push```, the icomet server will escape any special char._ Just pass any string to the server by ```/push```, icomet server will do the rest.
 
-### (Deprecated)`/pub` Publish/Push message
+### ~~(Deprecated)`/pub` Publish/Push message~~
 
 __Request:__
 
