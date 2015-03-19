@@ -57,7 +57,7 @@ __Parameters:__
 
 * type: The type of this message
 	* data: A normal message.
-	* noop: An empty message.
+	* noop: An heartbeat message.
 	* 429: Error message, too many channels/subscribers.
 	* 401: Error message, token error.
 
