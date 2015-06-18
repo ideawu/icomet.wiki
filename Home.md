@@ -58,7 +58,7 @@ __Parameters:__
 * type: The type of this message
 	* data: A normal message.
 	* __next_seq: The client should reset its seq to the specified seq.__
-	* noop: An heartbeat message.
+	* noop: A heartbeat message.
 	* 429: Error message, too many channels/subscribers.
 	* 401: Error message, token error.
 
