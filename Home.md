@@ -24,7 +24,7 @@ __Parameters:__
 
 * cname: The name of the channel this client will subscribe to.
 * token: Token is returned by ```/sign```.
-* seq: The sequence number of the next data message that will be sent by iComet server. iComet client must remember every message's sequence number, plus it with 1, and used for next polling or reconnect streaming.
+* seq: The sequence number of the next data message that will be sent by iComet server, the first seq is `1`. iComet client must remember every message's sequence number, plus it with 1, and used for next polling or reconnect streaming.
 
 __Response:__
 
