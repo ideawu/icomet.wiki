@@ -119,9 +119,17 @@ __Request:__
 
 	http://127.0.0.1:8000/info
 
+* cname: The name of the channel
+
 __Response:__
 
+If cname is not present:
+
 	{"version": "0.2.2.1", "channels": 0, "subscribers": 0}
+
+If cname is present
+
+	{"cname": "a", "subscribers": 0}
 
 ### `/check`
 
