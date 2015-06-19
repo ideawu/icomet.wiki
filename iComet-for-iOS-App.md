@@ -15,8 +15,8 @@ iComet for iOS App
 }
 @end
 
-size_t ICCurlWriteCallback(char *ptr, size_t size, size_t nmemb, void *userdata)
-{
+// this function is called in a separated thread, it gets called when receive msg from icomet server
+size_t icomet_callback(char *ptr, size_t size, size_t nmemb, void *userdata){
 	const size_t sizeInBytes = size*nmemb;
 	NSData *data = [[NSData alloc] initWithBytes:ptr length:sizeInBytes];
 	NSString* s = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
@@ -36,7 +36,7 @@ size_t ICCurlWriteCallback(char *ptr, size_t size, size_t nmemb, void *userdata)
 	curl_easy_setopt(_curl, CURLOPT_URL, "http://127.0.0.1:8100/stream?cname=a&seq=1");
 	curl_easy_setopt(_curl, CURLOPT_NOSIGNAL, 1L);	// try not to use signals
 	curl_easy_setopt(_curl, CURLOPT_USERAGENT, curl_version());	// set a default user agent
-	curl_easy_setopt(_curl, CURLOPT_WRITEFUNCTION, ICCurlWriteCallback);
+	curl_easy_setopt(_curl, CURLOPT_WRITEFUNCTION, icomet_callback);
 	curl_easy_perform(_curl);
 	curl_easy_cleanup(_curl);
 }
