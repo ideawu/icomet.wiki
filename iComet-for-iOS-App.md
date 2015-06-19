@@ -36,7 +36,7 @@ size_t ICCurlWriteCallback(char *ptr, size_t size, size_t nmemb, void *userdata)
 }
 ```
 
-### Do not use NSURLConnection
+### Do not use NSURLConnection!
 
 NSURLConnectionDelegate will buffer chunked data, so this will not work:
 
