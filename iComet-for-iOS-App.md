@@ -5,7 +5,7 @@ iComet for iOS App
 
 [http://seiryu.home.comcast.net/~seiryu/libcurl-ios.html](http://seiryu.home.comcast.net/~seiryu/libcurl-ios.html)
 
-Then add `libcurl.a` and header files into your project, add `libz.dylib` framework as well.
+Then add `libcurl.a` and header files into your project, add the built-in `libz.dylib` framework from xcode as well.
 
 ### The demo source code
 
