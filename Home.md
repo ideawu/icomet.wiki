@@ -26,9 +26,9 @@ __Streaming(HTTP endless chunk)__
 
 __Parameters:__
 
-* cname: The name of the channel this client will subscribe to.
-* token: Token is returned by ```/sign```.
-* seq: The sequence number of the next data message that will be sent by iComet server, the first seq is `1`. iComet client must remember every message's sequence number, plus it with 1, and used for next polling or reconnect streaming.
+* cname: 频道的名字.
+* token: 由 ```/sign``` 接口返回的 token, 是访问 token 的安全令牌.
+* seq: 客户端想接收的下一条消息的序号, 从```1```开始.
 
 __响应:__
 
@@ -39,23 +39,19 @@ __Long-polling__
 	icomet_cb([{type: "data", cname: "a", seq: "1", content: "a"}]);
 	icomet_cb({type: "data", cname: "a", seq: "1", content: "a"});
 
-When there are buffered messages attached with the channel, the response is as the first one, the parameter of the function call is an array of message objects.
-
-When a new message arrives, the response is as the second one, the parameter of the function call is the message object.
-
-Since the response is received, the request is finished, so the client must send another request.
+长连接模式每收到一条消息, HTTP请求就完成了. 当有老的消息时, 返回的是前一种, 多条(或者仅一条)老消息被放在一个数组里. 如果是新消息, 返回的是后一种.
 
 __Forever iframe__
 
 	<script>parent.icomet_cb({type: "data", cname: "a", seq: "0", content: "a"});</script>
 
-Each message(__old and new__) is responsed as a HTTP chunk, the chunk is a snipet of JavaScript code, the request is not finished, so client do not need to send another request.
+每一条消息作为一个 HTTP chunk 返回.
 
 __Streaming(HTTP endless chunk)__
 
 	{type: "data", cname: "a", seq: "1", content: "a"}
 
-Each message(__old and new__) is responsed as a HTTP chunk, the request is not finished, so client do not need to send another request.
+这种模式一般用于非网页模式的客户端, 如手机 app. 每一条消息作为一个 HTTP chunk, 只有消息本身的 json 文本, 不包含额外的广西.
 
 __Parameters:__
 
