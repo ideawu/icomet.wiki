@@ -1,12 +1,16 @@
 # iComet APIs
 
-## Public port
+## iComet 在系统中的角色
 
-The public(or front) port is the port that clients can connect to and receive messages from the comet server. The default port number is ```8100```.
+![](http://www.ideawu.com/icomet/icomet-role.png)
 
-### Subscribe to a channel
+## 公共端口
 
-__Request:__
+客户端(浏览器, 手机app等)连接到公共端口, 接收服务器的推送. 默认的公共端口是 ```8100```.
+
+### 订阅频道
+
+__请求:__
 
 __Long-polling__
 
@@ -26,9 +30,9 @@ __Parameters:__
 * token: Token is returned by ```/sign```.
 * seq: The sequence number of the next data message that will be sent by iComet server, the first seq is `1`. iComet client must remember every message's sequence number, plus it with 1, and used for next polling or reconnect streaming.
 
-__Response:__
+__响应:__
 
-If the HTTP response tatus code is not ```200```, it is likely that the iComet server is down.
+如果HTTP响应的状态码不是 ```200```, 一般是 iComet server 挂了.
 
 __Long-polling__
 
@@ -55,36 +59,36 @@ Each message(__old and new__) is responsed as a HTTP chunk, the request is not f
 
 __Parameters:__
 
-* type: The type of this message
-	* data: A normal message.
-	* __next_seq: The client should reset its seq to the specified seq.__
-	* noop: A heartbeat message.
+* type: 消息类型
+	* data: 正常的消息.
+	* __next_seq: 当客户端收到这种类型的消息, 必须重置其序列号.__
+	* noop: 心跳消息.
 	* 429: Error message, too many channels/subscribers.
 	* 401: Error message, token error.
 
-## Administration port
+## 管理端口
 
-The administration(or admin) port is the port that internal services will connect to, to create a channel, publish a message, close a channel, etc. Clients are forbidden to connect to this port. The default port number is ```8000```.
+管理端口是内部端口, 被内部的系统调用. 例如, 创建频道, 推送消息, 关闭频道, 等等. 默认的配置禁止客户端访问管理端口. 默认的管理端口是 ```8000```l
 
-### `/sign` Create channel
+### `/sign` 创建频道
 
-__Request:__
+__请求:__
 
 	http://127.0.0.1:8000/sign?cname=$channel[&expires=60]
 
 The created channel will be waiting for 60 seconds to expire before any subscriber arrives.
 
-__Response:__
+__响应:__
 
 	{type: "sign", cname: "a", seq: 0, token: "36289dcb55bc35aa6893f7557b7fc28c", expires: 30, sub_timeout: 10}
 
 ### `/push` Push message
 
-__Request:__
+__请求:__
 
 	http://127.0.0.1:8000/push?cname=$channel&content=$content
 
-__Response:__
+__响应:__
 
 	{type: "ok"}
 
@@ -92,54 +96,54 @@ __Response:__
 
 ### ~~(Deprecated)`/pub` Publish/Push message~~
 
-__Request:__
+__请求:__
 
 	http://127.0.0.1:8000/pub?cname=$channel&content=$content
 
-__Response:__
+__响应:__
 
 	{type: "ok"}
 
-```content``` must be json encoded string without leading quote and trailing quote.
+```content``` 必须是 json 编码的文本, 但不包括前面和后面的引号.
 
 ### `/close`
 
-__Request:__
+__请求:__
 
 	http://127.0.0.1:8000/close?cname=$channel
 
-__Response:__
+__响应:__
 
 
 ### `/info`
 
-Get information about the comet-server.
+获取 comet-server 或者某个频道的信息.
 
-__Request:__
+__请求:__
 
 	http://127.0.0.1:8000/info
 
-* cname: The name of the channel
+* cname: 频道的名字(可选)
 
-__Response:__
+__响应:__
 
-If cname is not presented:
+如果不指定 cname:
 
 	{"version": "0.2.2.1", "channels": 0, "subscribers": 0}
 
-If cname is presented:
+如果指定 cname:
 
 	{"cname": "a", "subscribers": 0}
 
 ### `/check`
 
-Check if a channel is available(created and/or subscriber connected).
+检查某个频道是否存在, 且有订阅者连接.
 
-__Request:__
+__请求:__
 
 	http://127.0.0.1:8000/check?cname=$channel
 
-__Response:__
+__响应:__
 
 	{"a": 1}
 	{}
@@ -148,11 +152,11 @@ __Response:__
 
 Subscriber to comet-server's channel creation and deletion events, events are received as HTTP chunks.
 
-__Request:__
+__请求:__
 
 	http://127.0.0.1:8000/psub
 
-__Response:__
+__响应:__
 
 	1 channel
 	0 channel
