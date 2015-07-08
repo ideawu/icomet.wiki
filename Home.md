@@ -88,19 +88,7 @@ __响应:__
 
 	{type: "ok"}
 
-```/push``` is an replacement of ```/pub```, by using ```/push```, the icomet server will escape any special char._ Just pass any string to the server by ```/push```, icomet server will do the rest.
-
-### ~~(Deprecated)`/pub` Publish/Push message~~
-
-__请求:__
-
-	http://127.0.0.1:8000/pub?cname=$channel&content=$content
-
-__响应:__
-
-	{type: "ok"}
-
-```content``` 必须是 json 编码的文本, 但不包括前面和后面的引号.
+向某个频道推送一条消息.
 
 ### `/close`
 
