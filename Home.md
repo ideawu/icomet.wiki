@@ -51,7 +51,7 @@ __Streaming(HTTP endless chunk)__
 
 	{type: "data", cname: "a", seq: "1", content: "a"}
 
-这种模式一般用于非网页模式的客户端, 如手机 app. 每一条消息作为一个 HTTP chunk, 只有消息本身的 json 文本, 不包含额外的广西.
+这种模式一般用于非网页模式的客户端, 如手机 app. 每一条消息作为一个 HTTP chunk, 只有消息本身的 json 文本, 不包含额外的文本.
 
 __Parameters:__
 
