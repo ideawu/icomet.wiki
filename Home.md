@@ -123,11 +123,11 @@ __Request:__
 
 __Response:__
 
-If cname is not present:
+If cname is not presented:
 
 	{"version": "0.2.2.1", "channels": 0, "subscribers": 0}
 
-If cname is present
+If cname is presented:
 
 	{"cname": "a", "subscribers": 0}
 
