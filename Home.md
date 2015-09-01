@@ -57,7 +57,7 @@ __Parameters:__
 
 * type: 消息类型
 	* data: 正常的消息.
-	* __next_seq: 当客户端收到这种类型的消息, 必须重置其序列号.__
+	* __next_seq: 当客户端收到这种类型的消息, 必须重置其序号.__
 	* noop: 心跳消息.
 	* 429: Error message, too many channels/subscribers.
 	* 401: Error message, token error.
