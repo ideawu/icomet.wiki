@@ -23,6 +23,11 @@ size_t icomet_callback(char *ptr, size_t size, size_t nmemb, void *userdata){
 	NSData *data = [[NSData alloc] initWithBytes:ptr length:sizeInBytes];
 	NSString* s = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
 	NSLog(@"%@", s);
+
+	ViewController *controller = (ViewController *)userdata;
+	dispatch_async(dispatch_get_main_queue(), ^{
+	});
+	
 	// beware of multi-thread issue
 	return sizeInBytes;
 }
@@ -39,6 +44,7 @@ size_t icomet_callback(char *ptr, size_t size, size_t nmemb, void *userdata){
 	curl_easy_setopt(_curl, CURLOPT_NOSIGNAL, 1L);	// try not to use signals
 	curl_easy_setopt(_curl, CURLOPT_USERAGENT, curl_version());	// set a default user agent
 	curl_easy_setopt(_curl, CURLOPT_WRITEFUNCTION, icomet_callback);
+	curl_easy_setopt(_curl, CURLOPT_WRITEDATA, self);
 	curl_easy_perform(_curl);
 	curl_easy_cleanup(_curl);
 }
