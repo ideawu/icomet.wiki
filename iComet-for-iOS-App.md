@@ -26,9 +26,9 @@ size_t icomet_callback(char *ptr, size_t size, size_t nmemb, void *userdata){
 
 	ViewController *controller = (ViewController *)userdata;
 	dispatch_async(dispatch_get_main_queue(), ^{
+		// UI things
 	});
 	
-	// beware of multi-thread issue
 	return sizeInBytes;
 }
 
