@@ -24,7 +24,7 @@ size_t icomet_callback(char *ptr, size_t size, size_t nmemb, void *userdata){
 	NSString* s = [[NSString alloc] initWithData:data encoding:NSASCIIStringEncoding];
 	NSLog(@"%@", s);
 
-	ViewController *controller = (ViewController *)userdata;
+	ViewController *controller = (__bridge ViewController *)userdata;
 	dispatch_async(dispatch_get_main_queue(), ^{
 		// UI things
 	});
