@@ -24,6 +24,8 @@ __Streaming(HTTP endless chunk)__
 
 	http://127.0.0.1:8100/stream?cname=$channel&seq=$next_seq&token=$token
 
+Streaming 方式适合手机 App 使用, 见 [iComet for iOS App](https://github.com/ideawu/icomet/wiki/iComet-for-iOS-App)
+
 __Parameters:__
 
 * cname: 频道的名字.
