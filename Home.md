@@ -29,7 +29,7 @@ Streaming 方式适合手机 App 使用, 见 [iComet for iOS App](https://github
 __Parameters:__
 
 * cname: 频道的名字.
-* token: 由 ```/sign``` 接口返回的 token, 是访问 token 的安全令牌. 当开户了 `auth: token` 配置项时, 客户端必须拿到 token 才能连接上指定的 channel, 避免身份冒用.
+* token: 由 ```/sign``` 接口返回的 token, 是访问 token 的安全令牌. 当开启了 `auth: token` 配置项时, 客户端必须拿到 token 才能连接上指定的 channel, 避免身份冒用.
 * seq: 客户端想接收的下一条消息的序号, 从```1```开始.
 
 __响应:__
