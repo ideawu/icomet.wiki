@@ -82,6 +82,8 @@ __响应:__
 
 ### `/push` Push message
 
+支持 HTTP GET/POST.
+
 __请求:__
 
 	http://127.0.0.1:8000/push?cname=$channel&content=$content
