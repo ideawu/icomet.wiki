@@ -123,7 +123,7 @@ __响应:__
 
 __请求:__
 
-	http://127.0.0.1:8000/close?cname=$channel
+	http://127.0.0.1:8000/clear?cname=$channel
 
 __响应:__
 
